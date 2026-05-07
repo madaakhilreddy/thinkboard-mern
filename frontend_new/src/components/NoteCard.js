@@ -5,8 +5,8 @@ const NoteCard = ({ note, onDelete, onUpdate }) => {
   const [title, setTitle] = useState(note.title);
   const [content, setContent] = useState(note.content);
 
-  const handleUpdate = () => {
-    onUpdate(note._id, { title, content });
+  const handleUpdate = async () => {
+    await onUpdate(note._id, { title, content }); // 🔥 wait API
     setIsEditing(false);
   };
 
@@ -19,11 +19,13 @@ const NoteCard = ({ note, onDelete, onUpdate }) => {
             value={title}
             onChange={(e) => setTitle(e.target.value)}
           />
+
           <textarea
             className="edit-textarea"
             value={content}
             onChange={(e) => setContent(e.target.value)}
           />
+
           <button className="btn btn-save" onClick={handleUpdate}>
             Save
           </button>
@@ -40,14 +42,14 @@ const NoteCard = ({ note, onDelete, onUpdate }) => {
           className="btn btn-delete"
           onClick={() => onDelete(note._id)}
         >
-          Delete
+          ❌ Delete
         </button>
 
         <button
           className="btn btn-edit"
           onClick={() => setIsEditing(!isEditing)}
         >
-          {isEditing ? "Cancel" : "Edit"}
+          {isEditing ? "Cancel" : "✏️ Edit"}
         </button>
       </div>
     </div>

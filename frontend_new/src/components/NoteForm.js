@@ -4,9 +4,13 @@ const NoteForm = ({ onAdd }) => {
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    onAdd({ title, content });
+
+    if (!title || !content) return;
+
+    await onAdd({ title, content }); // 🔥 wait for API
+
     setTitle("");
     setContent("");
   };
@@ -27,7 +31,7 @@ const NoteForm = ({ onAdd }) => {
         required
       />
 
-      <button type="submit">Add Note</button>
+      <button type="submit"> ➕ Add Note</button>
     </form>
   );
 };
